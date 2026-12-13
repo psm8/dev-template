@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Exports this repo's Hindsight memory bank, encrypted to the age public key in .hindsight/recipient.txt, as the
+# single commit of the orphan branch hindsight-memory, then force-pushes that branch. Main's history and your
+# checkout are untouched (git plumbing, no checkout), so the ~20 MB blob never enters main.
+# Usage: scripts/memory-export   (HINDSIGHT_URL, HINDSIGHT_BANK: see scripts/lib/hindsight.sh)
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+. scripts/lib/hindsight.sh
+
+grep -q '^age1' .hindsight/recipient.txt 2>/dev/null ||
+  die "no age public key in .hindsight/recipient.txt (init-template writes one; or: age-keygen -y <key-file> > .hindsight/recipient.txt)"
+bank_exists || die "no bank $bank on $HINDSIGHT_URL; nothing to export"
+
+rm -rf "$work"; mkdir -p "$work"
+trap 'rm -rf "$work"' EXIT
+echo "memory-export: exporting $bank"
+op=$(curl -fsS -X POST "$api/transfer/export" | json operation_id)
+url=$(wait_operation "$op" | json download_url) || die "export finished without a download_url"
+curl -fsS -o "$work/bank.zip" "$HINDSIGHT_URL$url"
+age -R .hindsight/recipient.txt -o "$work/memory.age" "$work/bank.zip"
+
+blob=$(git hash-object -w "$work/memory.age")
+tree=$(printf '100644 blob %s\tmemory.age\n' "$blob" | git mktree)
+commit=$(git commit-tree "$tree" -m "chore: hindsight memory export of $bank")
+git update-ref "refs/heads/$branch" "$commit"
+echo "memory-export: $(wc -c < "$work/memory.age" | tr -d ' ') bytes encrypted on branch $branch ($commit)"
+if git remote get-url origin >/dev/null 2>&1; then
+  git push -q -f origin "refs/heads/$branch:refs/heads/$branch"
+  echo "memory-export: pushed to origin/$branch"
+else
+  echo "memory-export: no origin remote; the branch stays local"
+fi

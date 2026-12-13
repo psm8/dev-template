@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Fast local gate on staged content: personal hook, gitleaks, Spotless. Tests run in the Claude Stop hook and in CI.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+MVN="${MVN:-./mvnw}"
+
+staged="$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR)"
+[ -n "$staged" ] || exit 0
+
+personal="${XDG_CONFIG_HOME:-$HOME/.config}/git/hooks/pre-commit"
+[ ! -x "$personal" ] || "$personal"
+
+command -v gitleaks >/dev/null || {
+  echo "pre-commit: gitleaks not found. Install: bash bootstrap.sh (or winget install Gitleaks.Gitleaks | brew install gitleaks)" >&2
+  exit 1
+}
+gitleaks git --pre-commit --staged --redact --no-banner --log-level warn --verbose || {
+  echo "pre-commit: gitleaks found a secret in the staged changes (above). Remove it; never commit it, even to delete later." >&2
+  exit 1
+}
+
+# Spotless reads HEAD through JGit and crashes before the first commit; CI checks formatting anyway.
+if git rev-parse -q --verify HEAD >/dev/null && grep -qE '(\.java|pom\.xml)$' <<<"$staged"; then
+  command -v "$MVN" >/dev/null || { echo "pre-commit: $MVN not found; add the Maven wrapper or set MVN." >&2; exit 1; }
+  set +u; source .claude/hooks/java-home.sh || true; set -u
+  # No origin/main (new repo, single-branch or shallow clone): check the whole repo instead of the ratchet.
+  ratchet=()
+  git rev-parse -q --verify origin/main >/dev/null || ratchet=(-Dspotless.ratchetFrom=)
+  spotless_check() { out="$("$MVN" -B -q "$@" "${ratchet[@]}" spotless:check 2>&1)"; }
+  echo "pre-commit: spotless:check"
+  # Offline first (one Maven start); online only when an artifact was never downloaded.
+  if ! spotless_check -o && ! { grep -q 'offline mode' <<<"$out" && spotless_check; }; then
+    echo "$out" >&2
+    if grep -q 'format violations' <<<"$out"; then echo "Run $MVN spotless:apply and re-stage." >&2; fi
+    exit 1
+  fi
+fi

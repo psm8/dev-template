@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Stub: log args, act like spotless:apply on $STUB_FORMAT if set, fail with $STUB_RC.
+echo "$*" >> "$STUB_LOG"
+[ -z "${STUB_FORMAT:-}" ] || echo 'class A {}' > "$STUB_FORMAT"
+[ "${STUB_RC:-0}" -eq 0 ] || echo "[ERROR] stub build FAILURE"
+exit "${STUB_RC:-0}"

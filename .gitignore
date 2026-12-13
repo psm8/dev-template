@@ -1,0 +1,27 @@
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+hs_err_pid*
+
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+.DS_Store
+Thumbs.db
+
+node_modules/
+.env
+.claude/settings.local.json
+.agents/
+.logs/
+.tmp/
+.code-review-graph/
+
+# ps-anti-ai-slop-code-review output
+ai-reports/

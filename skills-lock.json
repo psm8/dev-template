@@ -1,0 +1,109 @@
+{
+  "skills": {
+    "anti-slop": {
+      "commit": "292bad1458a30384e9e6eb3d46ba24428d7c5618",
+      "computedHash": "4320159a61fd8f9c70700ccd7aac167a929551723ebff305171f26c9f85acb3d",
+      "installMode": "copy",
+      "skillPath": "anti-slop/SKILL.md",
+      "source": "b4r7x/agent-skills",
+      "sourceType": "github"
+    },
+    "code-review": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "domain-modeling": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grill-with-docs": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "handoff": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "1b0bcb3a4fc86b2fd3ced50146d519ae7a244097b56c9ae5c806e81654fddafb",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "ps-anti-ai-slop-code-review": {
+      "commit": "13f0767334b079062cd3fa70f7c92d0108fd56c3",
+      "computedHash": "7f9d8ea394c1d4b044e70a010571f71019cce75985158bae56d8cb259e47386d",
+      "installMode": "copy",
+      "skillPath": "skills/ps-anti-ai-slop-code-review/SKILL.md",
+      "source": "psm8/ai",
+      "sourceType": "github"
+    },
+    "ps-autoloop": {
+      "commit": "13f0767334b079062cd3fa70f7c92d0108fd56c3",
+      "computedHash": "93e925e7f0de6130cf97f715f20dafaecc7295128200a52d546ea261b894df75",
+      "installMode": "copy",
+      "skillPath": "skills/ps-autoloop/SKILL.md",
+      "source": "psm8/ai",
+      "sourceType": "github"
+    },
+    "ps-contribution-critique": {
+      "commit": "13f0767334b079062cd3fa70f7c92d0108fd56c3",
+      "computedHash": "cbec2e61bf9de11771797f0a9a1c6cd25ea42043fb863d1a9d6a74f39ca61b29",
+      "installMode": "copy",
+      "skillPath": "skills/ps-contribution-critique/SKILL.md",
+      "source": "psm8/ai",
+      "sourceType": "github"
+    },
+    "ps-solid": {
+      "commit": "365b3bd5949e6e6f3290835399af6d718bf08c60",
+      "computedHash": "e0da27b01b5511be0d2507bf441f6dd8b60318f536443ed9756a22abfcf33d79",
+      "installMode": "copy",
+      "skillPath": "skills/ps-solid/SKILL.md",
+      "source": "psm8/solid-skills",
+      "sourceType": "github"
+    },
+    "to-tickets": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "47fd8213fdeb06518742443d9acee53deeded22572a88d8528dfca523234503b",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/to-tickets/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "wait-what": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "70c9bf9f5a84b6849760f9492f569d5aa12307a0310323fde5f583144730c26c",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/wait-what/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "writing-for-agents": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

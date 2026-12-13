@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Warns, never blocks, when the Hindsight memory export (branch hindsight-memory) is missing or older than 14 days.
+set -uo pipefail
+cat >/dev/null # the pushed refs; not needed
+last=$(git log -1 --format=%ct hindsight-memory 2>/dev/null || git log -1 --format=%ct origin/hindsight-memory 2>/dev/null)
+if [ -z "$last" ]; then
+  echo "pre-push: no Hindsight memory export yet; run scripts/memory-export before you switch machines." >&2
+elif (( (days = ($(date +%s) - last) / 86400) >= 14 )); then
+  echo "pre-push: the Hindsight memory export is $days days old; run scripts/memory-export." >&2
+fi
+exit 0

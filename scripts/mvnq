@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# One Maven entry point: full log to .logs/, short summary to stdout, real exit code.
+# Usage: scripts/mvnq <maven args>   e.g. scripts/mvnq -pl core -am test
+set -uo pipefail
+top=$(git rev-parse --show-toplevel) || exit 2
+cd "$top" || exit 2
+if [ -f .claude/hooks/java-home.sh ]; then set +u; . .claude/hooks/java-home.sh; set -u; fi
+
+MVN=${MVN:-./mvnw}  # one executable path (spaces allowed); Maven flags go in the arguments
+# No origin/main (new repo, single-branch or shallow clone): Spotless covers the whole repo.
+git rev-parse -q --verify origin/main >/dev/null || set -- -Dspotless.ratchetFrom= "$@"
+mkdir -p .logs
+log=.logs/mvn-$(date +%Y%m%d-%H%M%S-%N).log
+start=$(date +%s%3N)
+touch .logs/.mvnq-start
+echo "mvnq: $MVN -B -ntp $* > $log"
+
+"$MVN" -B -ntp "$@" >"$log" 2>&1
+rc=$?
+end=$(date +%s%3N)
+
+summary=$(
+  if grep -q 'Reactor Summary' "$log"; then
+    sed -n '/Reactor Summary/,/BUILD \(SUCCESS\|FAILURE\)/p' "$log"
+  else
+    grep -m1 -E 'BUILD (SUCCESS|FAILURE)' "$log"
+  fi
+  # First 3 [ERROR] blocks, up to 15 lines each; a block ends at the next [INFO]/[WARNING]; stack frames dropped.
+  awk '/^[[:space:]]+(at |\.\.\. [0-9]+ more)/ {next}
+       /^\[(INFO|WARNING|DEBUG)\]/ {n = 0; prev = $0; next}
+       /^\[ERROR\]/ && !n && prev !~ /^\[ERROR\]/ {if (++b > 3) exit; n = 15}
+       n {print; n--}
+       {prev = $0}' "$log"
+)
+# A failure Maven never reported (missing mvnw, bad JAVA_HOME) would otherwise print nothing.
+[ -z "$summary" ] && [ "$rc" != 0 ] && summary=$(tail -n 20 "$log")
+[ -n "$summary" ] && printf '%s\n' "$summary"
+
+# Only reports written by this run; stale XML from earlier builds is ignored.
+reports() { find . \( -name node_modules -o -name .git \) -prune -o -newer .logs/.mvnq-start \
+  \( -path '*/target/surefire-reports/TEST-*.xml' -o -path '*/target/failsafe-reports/TEST-*.xml' \) -print; }
+
+if ! command -v node >/dev/null; then
+  rm -f .logs/last-build.json
+  echo 'mvnq: node not on PATH, failed tests and last-build.json skipped' >&2
+else
+# Report paths go through stdin: as argv they pass Windows' 32 KB command-line limit at about 300 test classes.
+reports | node -e '
+const fs = require("fs");
+const [exitCode, start, end, cwd, log, ...args] = process.argv.slice(1);
+const reports = fs.readFileSync(0, "utf8").split("\n").filter(Boolean);
+const attr = (s, k) => (s.match(new RegExp(`\\b${k}="([^"]*)"`)) || [, ""])[1]
+  .replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10)))
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&apos;/g, "\x27").replace(/&amp;/g, "&");
+const failedTests = [];
+for (const f of reports) {
+  for (const [, tc, body = ""] of fs.readFileSync(f, "utf8").matchAll(/<testcase\b([^>]*?)(?:\/>|>([\s\S]*?)<\/testcase>)/g)) {
+    const bad = body.match(/<(?:failure|error)\b([^>]*)>/);
+    if (bad) failedTests.push(`${attr(tc, "classname")}#${attr(tc, "name")}: ${attr(bad[1], "message").replace(/\s+/g, " ").trim().slice(0, 200)}`);
+  }
+}
+failedTests.forEach(t => console.log(t));
+const out = { tool: "mvnq", args, cwd, startedAt: new Date(+start).toISOString(), durationMs: end - start,
+  exitCode: +exitCode, log, failedTests };
+fs.writeFileSync(".logs/last-build.json.tmp", JSON.stringify(out, null, 2));
+fs.renameSync(".logs/last-build.json.tmp", ".logs/last-build.json");
+' -- "$rc" "$start" "$end" "$top" "$log" "$@"
+fi
+
+find .logs -maxdepth 1 -name 'mvn-*.log' | sort -r | tail -n +21 | xargs -r rm -f
+echo "EXIT=$rc log=$log"
+exit "$rc"

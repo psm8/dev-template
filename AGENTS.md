@@ -1,0 +1,5 @@
+- `JAVA_HOME` comes from `.java-version` via `.claude/hooks/java-home.sh`; never prefix commands with `JAVA_HOME=`.
+- Build with `scripts/mvnq <args>`: summary, real exit code, full log in `.logs/`. Never pipe `./mvnw` into `tail` or `grep`.
+- Spotless checks only files changed since `origin/main`; without `origin/main` pass `-Dspotless.ratchetFrom=`.
+- Start implementing an OpenSpec change only when the owner runs `/ps-autoloop`.
+- Issue tracker: `docs/agents/issue-tracker.md`. Domain docs: `docs/agents/domain.md`.

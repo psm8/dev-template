@@ -1,0 +1,5 @@
+# Default severity stays on (SC2086 is info). Off: patterns these scripts use on purpose.
+# SC2016: single-quoted $ is passed to bash -c, node -e or a check string.
+# SC2015: A && B || C where B cannot fail.
+# SC1090/SC1091: java-home.sh is sourced through a path computed at run time.
+disable=SC2016,SC2015,SC1090,SC1091

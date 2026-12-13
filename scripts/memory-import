@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Restores this repo's Hindsight memory bank from the encrypted export on branch hindsight-memory (see memory-export).
+# Restores into a fresh bank only: when the bank already exists it says so and stops (exit 3), it never merges.
+# Usage: scripts/memory-import [age-key-file]
+#   key file default: $HINDSIGHT_AGE_KEY_FILE, else ~/.config/dev-template/age.key (one AGE-SECRET-KEY line per project)
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+. scripts/lib/hindsight.sh
+
+key=${1:-${HINDSIGHT_AGE_KEY_FILE:-$HOME/.config/dev-template/age.key}}
+[ -f "$key" ] || die "no age key file at $key (paste the private key from your password manager there)"
+if bank_exists; then
+  echo "memory-import: bank $bank already exists on $HINDSIGHT_URL; nothing imported (restore never merges)." >&2
+  exit 3
+fi
+
+git fetch -q origin "+refs/heads/$branch:refs/remotes/origin/$branch" 2>/dev/null || true
+ref=$(git rev-parse -q --verify "origin/$branch" || git rev-parse -q --verify "$branch") ||
+  die "no $branch branch on origin or locally; run scripts/memory-export on the machine that has the memory"
+
+# Hindsight records a restore against an existing bank, so it runs through an empty carrier bank deleted afterwards.
+target=$(node -p 'encodeURIComponent(process.argv[1])' "$bank")
+api="$HINDSIGHT_URL/v1/default/banks/$target-import-carrier"
+rm -rf "$work"; mkdir -p "$work"
+trap 'rm -rf "$work"; curl -fsS -o /dev/null -X DELETE "$api" || true' EXIT
+git cat-file blob "$ref:memory.age" > "$work/memory.age"
+age -d -i "$key" -o "$work/bank.zip" "$work/memory.age"
+curl -fsS -o /dev/null -X PUT -H 'Content-Type: application/json' -d '{}' "$api"
+op=$(curl -fsS -X POST -F "file=@$work/bank.zip;type=application/zip" \
+  "$api/transfer/import?mode=restore&target_bank_id=$target" | json operation_id)
+wait_operation "$op" >/dev/null
+echo "memory-import: restored $bank from $branch ($(git log -1 --format='%cs' "$ref"))"

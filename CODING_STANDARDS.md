@@ -1,0 +1,12 @@
+- Records for data, sealed interfaces for alternatives. No setters, no nulls across a boundary.
+- Package-private by default; public only when another package needs it.
+- Names come from `GLOSSARY.md`. A missing term gets added, or the name reconsidered.
+- An interface needs a second implementation or a test fake for something slow or nondeterministic (HTTP, broker, files, clock).
+- ps-archunit tier per app: hexagonal for a service that will grow, baseline for a prototype or tool. Changing a tier is a decision, not drift.
+- Baseline apps package by feature, never by layer. New feature package when a second use case appears or a package passes ~15 classes.
+- A type two features share is a contract: its package is named for that contract.
+- Every external call has a timeout; every failure path is explicit (retry, dead-letter or stop). No silent catch.
+- A setting that differs from the library default carries a comment saying why.
+- A bug fix starts with a failing test. Test behaviour at the port; mock only what you own. A test that cannot fail for a real bug is deleted.
+- Comments say why, only when it is not obvious. No history words (`previously`, `now`, dates).
+- Prefer the JDK and Spring over a new dependency; a new dependency gets one line of justification in the PR.

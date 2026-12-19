@@ -3,3 +3,4 @@
 - Spotless checks only files changed since `origin/main`; without `origin/main` pass `-Dspotless.ratchetFrom=`.
 - Start implementing an OpenSpec change only when the owner runs `/ps-autoloop`.
 - Issue tracker: `docs/agents/issue-tracker.md`. Domain docs: `docs/agents/domain.md`.
+- Tests are not the spec: they are reviewed with the code, and trivial tests (defaults, constants, pass-through) are not written. Every new test goes red on a deliberately broken line before it is committed.

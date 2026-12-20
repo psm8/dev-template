@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 class GreetUseCaseTest {
 
     @Test
-    void greet_whenNameHasSurroundingSpaces_greetsTheTrimmedName() {
+    void greet_paddedName_greetsTrimmedName() {
         assertThat(new GreetUseCase().greet("  Ada ").text()).isEqualTo("Hello, Ada!");
     }
 }

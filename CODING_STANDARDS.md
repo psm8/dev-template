@@ -8,5 +8,6 @@
 - Every external call has a timeout; every failure path is explicit (retry, dead-letter or stop). No silent catch.
 - A setting that differs from the library default carries a comment saying why.
 - A bug fix starts with a failing test. Test behaviour at the port; mock only what you own. A test that cannot fail for a real bug is deleted.
+- Test names: `subject_precondition_outcome`, no filler words (`when`, `given`, `should`, articles), e.g. `greet_paddedName_greetsTrimmedName`.
 - Comments say why, only when it is not obvious. No history words (`previously`, `now`, dates).
 - Prefer the JDK and Spring over a new dependency; a new dependency gets one line of justification in the PR.

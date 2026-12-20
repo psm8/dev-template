@@ -8,14 +8,14 @@ import org.junit.jupiter.api.Test;
 class GreetingTest {
 
     @Test
-    void text_whenNameGiven_greetsByName() {
+    void text_nameGiven_greetsByName() {
         Greeting greeting = new Greeting("Ada");
 
         assertThat(greeting.text()).isEqualTo("Hello, Ada!");
     }
 
     @Test
-    void new_whenNameBlank_isRejected() {
+    void new_blankName_rejected() {
         assertThatIllegalArgumentException().isThrownBy(() -> new Greeting(" "));
     }
 }

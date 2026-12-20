@@ -21,7 +21,7 @@ class GreetingControllerIntegrationTest {
     private int port;
 
     @Test
-    void getGreeting_whenNameGiven_answersTheGreeting() throws Exception {
+    void getGreeting_nameGiven_answersGreeting() throws Exception {
         HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/greetings/Ada"))
                 .build();
 

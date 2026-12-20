@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 class GreetingControllerTest {
 
     @Test
-    void greet_whenNameGiven_returnsTheGreetingText() {
+    void greet_nameGiven_returnsGreetingText() {
         GreetingController controller = new WebConfig().greetingController(new GreetUseCase());
 
         assertThat(controller.greet("Ada")).isEqualTo("Hello, Ada!");

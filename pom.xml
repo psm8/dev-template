@@ -30,7 +30,6 @@
 
         <archunit.version>1.5.1</archunit.version>
         <ps-archunit.version>0.6.0</ps-archunit.version>
-        <palantir-java-format.version>2.103.0</palantir-java-format.version>
         <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
         <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
         <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
@@ -143,10 +142,9 @@
                     <java>
                         <removeUnusedImports />
                         <forbidWildcardImports />
-                        <palantirJavaFormat>
-                            <version>${palantir-java-format.version}</version>
-                            <formatJavadoc>true</formatJavadoc>
-                        </palantirJavaFormat>
+                        <eclipse>
+                            <file>${maven.multiModuleProjectDirectory}/eclipse-formatter.xml</file>
+                        </eclipse>
                         <formatAnnotations />
                         <trimTrailingWhitespace />
                         <endWithNewline />

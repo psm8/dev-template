@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Eclipse's built-in profile; only the settings below differ from its defaults. -->
+<profiles version="23">
+    <profile kind="CodeFormatterProfile" name="ocp" version="23">
+        <!-- A ceiling, not a target: only lines that really are long get wrapped. -->
+        <setting id="org.eclipse.jdt.core.formatter.lineSplit" value="180"/>
+        <!-- Comments read like prose, so they wrap narrower than code. -->
+        <setting id="org.eclipse.jdt.core.formatter.comment.line_length" value="120"/>
+        <setting id="org.eclipse.jdt.core.formatter.comment.insert_new_line_for_parameter" value="do not insert"/>
+        <!-- Lines split on purpose (one chained call or collection element per line) stay split. -->
+        <setting id="org.eclipse.jdt.core.formatter.join_wrapped_lines" value="false"/>
+        <!-- Spaces, as in most Java code. -->
+        <setting id="org.eclipse.jdt.core.formatter.tabulation.char" value="space"/>
+    </profile>
+</profiles>

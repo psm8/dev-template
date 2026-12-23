@@ -20,6 +20,7 @@ find "${dirs[@]}" -name '*.java' -print0 | xargs -0 awk '
       if (parts[i] !~ /^[a-z][A-Za-z0-9]*$/) return "part \"" parts[i] "\" is not lowerCamelCase"
       w = parts[i]
       gsub(/[A-Z]/, " &", w)
+      gsub(/[0-9]+/, " & ", w)
       k = split(tolower(w), words, " ")
       for (; k > 0; k--) if (words[k] in FILLER) return "has the filler word \"" words[k] "\""
     }

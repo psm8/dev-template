@@ -82,6 +82,8 @@ build() {
     echo "build: .java-version ($jv) and pom.xml <java.release> differ; .java-version is the source" >&2
     return 1
   }
+  step "build: test names are subject_precondition_outcome"
+  scripts/check-test-names.sh
   step "build: $MVN verify (enforcer, -Werror, unit tests, ArchUnit, JaCoCo, Spotless)"
   "$MVN" -B "${ratchet[@]}" verify
 }

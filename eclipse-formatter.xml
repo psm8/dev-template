@@ -9,6 +9,9 @@
         <setting id="org.eclipse.jdt.core.formatter.comment.insert_new_line_for_parameter" value="do not insert"/>
         <!-- Lines split on purpose (one chained call or collection element per line) stay split. -->
         <setting id="org.eclipse.jdt.core.formatter.join_wrapped_lines" value="false"/>
+        <!-- Wrap policies at assignments and annotation arguments, so such breaks are kept too. -->
+        <setting id="org.eclipse.jdt.core.formatter.alignment_for_assignment" value="16"/>
+        <setting id="org.eclipse.jdt.core.formatter.alignment_for_arguments_in_annotation" value="16"/>
         <!-- Spaces, as in most Java code. -->
         <setting id="org.eclipse.jdt.core.formatter.tabulation.char" value="space"/>
     </profile>

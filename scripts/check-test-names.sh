@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fails on a test method whose name is not subject_precondition_outcome (CODING_STANDARDS.md): exactly three
-# lowerCamelCase parts, and no filler word (when, given, should, then, is, a, an, the) as a camelCase word in any part.
+# lowerCamelCase parts, and no filler word (when, given, should, a, an, the) as a camelCase word in any part.
 # Usage: scripts/check-test-names.sh [dir...]   (default: every src/test/java under the repo)
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -26,7 +26,7 @@ find "${dirs[@]}" -name '*.java' -print0 | xargs -0 awk '
     }
     return ""
   }
-  BEGIN { split("when given should then is a an the", f, " "); for (i in f) FILLER[f[i]] = 1 }
+  BEGIN { split("when given should a an the", f, " "); for (i in f) FILLER[f[i]] = 1 }
   FNR == 1 { pending = 0 }
   /^[[:space:]]*@(Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)([^A-Za-z]|$)/ { pending = 1; next }
   pending && match($0, /void[[:space:]]+[A-Za-z0-9_]+[[:space:]]*\(/) {

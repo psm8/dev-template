@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 class GreetingTest {
 
     @Test
-    void text_nameGiven_greetsByName() {
+    void text_plainName_greetsByName() {
         Greeting greeting = new Greeting("Ada");
 
         assertThat(greeting.text()).isEqualTo("Hello, Ada!");

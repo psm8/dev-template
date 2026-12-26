@@ -25,7 +25,7 @@ A Java, Maven and Spring Boot service.
    It prints the private key once: **store it in your password manager**. Needs `age-keygen`
    1.3 or newer (`winget install FiloSottile.age` or `brew install age`); keys are post-quantum.
 3. `bash bootstrap.sh`
-4. Commit, push, then `bash scripts/gh-repo-settings.sh` (squash merges titled by the PR, secret scanning with
+4. Commit, push, then `bash scripts/gh-repo-settings.sh` (squash merges titled by the PR, merge commits for stacked PRs, secret scanning with
    push protection, branch protection on `main` requiring the CI jobs). Set the secrets it lists.
 
 The template repo itself skips the integration workflow (`is_template`); projects made from it run everything.
@@ -58,7 +58,9 @@ OpenSpec skills, the Hindsight plugin, code-review-graph and its graph of this r
    (`ps-solid`), one stacked PR per ticket.
 4. **Review.** Each PR passes `code-review` (standards and spec) and `/ps-anti-ai-slop-code-review`
    (`ps-contribution-critique`, `ps-solid`, `anti-slop`) until a round finds nothing; `wait-what` when a review or plan is unclear.
-5. **PR.** Squash-merge with the PR title as the commit subject. When every ticket is merged, `/openspec-archive-change`
+5. **PR.** Stacked PRs merge into the feature branch with a merge commit, bottom one first: a squash replaces commits the
+   next PR still contains and makes it conflict. Everything merges into `main` by squash, with the PR title as the commit
+   subject. When every ticket is merged, `/openspec-archive-change`
    folds the change into `docs/specs/`, `GLOSSARY.md` and `docs/adr/`. `handoff` passes unfinished work to a new session;
    `writing-for-agents` keeps `AGENTS.md` and skills short.
 

@@ -59,7 +59,8 @@ OpenSpec skills, the Hindsight plugin, code-review-graph and its graph of this r
 4. **Review.** Each PR passes `code-review` (standards and spec) and `/ps-anti-ai-slop-code-review`
    (`ps-contribution-critique`, `ps-solid`, `anti-slop`) until a round finds nothing; `wait-what` when a review or plan is unclear.
 5. **PR.** Squash-merge with the PR title as the commit subject. When every ticket is merged, `/openspec-archive-change`
-   folds the change into `docs/specs/`, `GLOSSARY.md` and `docs/adr/`. `handoff` passes unfinished work to a new session;
+   first has the finished change performed and filmed (`ps-walkthrough`, hook in `openspec/config.yaml`), then folds it
+   into `docs/specs/`, `GLOSSARY.md` and `docs/adr/`. `handoff` passes unfinished work to a new session;
    `writing-for-agents` keeps `AGENTS.md` and skills short.
 
 The `.claude/settings.json` hooks set `JAVA_HOME` from `.java-version` at session start and run `./mvnw -Pformat verify`

@@ -80,6 +80,14 @@
       "source": "psm8/solid-skills",
       "sourceType": "github"
     },
+    "ps-walkthrough": {
+      "commit": "7962b5fa7a32df228f12240e332b9649bb0ceeda",
+      "computedHash": "884a8401a2033b36d18833c84bcdf149eff1aba87e43a3e58f9bdce2da5f01b7",
+      "installMode": "copy",
+      "skillPath": "skills/coding/ps-walkthrough/SKILL.md",
+      "source": "psm8/ai",
+      "sourceType": "github"
+    },
     "to-tickets": {
       "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
       "computedHash": "47fd8213fdeb06518742443d9acee53deeded22572a88d8528dfca523234503b",

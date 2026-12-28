@@ -25,6 +25,17 @@ operations:
       - >-
         Run `npx openspec-matt archive <change-name> --commit`. It commits the archived change with the golden files, then deletes it (and anything under openspec/specs/) in a second commit. CI lint fails while an archived change is left unconverted. Tell the user to use proposal.md's Why as the squash commit message body, plus any No-Grill trailer printed.
 
+lifecycle:
+  actions:
+    walkthrough:
+      title: Walkthrough of the finished change
+      instructions: >-
+        Use the `ps-walkthrough` skill and complete its "Acceptance" steps for this change; its stories are the ones in the change's deltas. Stop the archive when the skill is not installed, a scene fails, or a changed story has neither a scene nor a named test. If the user overrides a stop, write their reason in the change PR.
+  triggers:
+    - on: change.archive.before
+      action: walkthrough
+      mode: auto
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.

@@ -61,7 +61,8 @@ OpenSpec skills, the Hindsight plugin, code-review-graph and its graph of this r
 5. **PR.** Stacked PRs merge into the feature branch with a merge commit, bottom one first: a squash replaces commits the
    next PR still contains and makes it conflict. Everything merges into `main` by squash, with the PR title as the commit
    subject. When every ticket is merged, `/openspec-archive-change`
-   folds the change into `docs/specs/`, `GLOSSARY.md` and `docs/adr/`. `handoff` passes unfinished work to a new session;
+   first has the finished change performed and filmed (`ps-walkthrough`, hook in `openspec/config.yaml`), then folds it
+   into `docs/specs/`, `GLOSSARY.md` and `docs/adr/`. `handoff` passes unfinished work to a new session;
    `writing-for-agents` keeps `AGENTS.md` and skills short.
 
 The `.claude/settings.json` hooks set `JAVA_HOME` from `.java-version` at session start and run `./mvnw -Pformat verify`

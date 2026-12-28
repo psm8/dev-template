@@ -36,6 +36,14 @@ lifecycle:
       action: walkthrough
       mode: auto
 
+rules:
+  proposal:
+    - >-
+      While grilling, go through every value a user or another system can enter, and every step they can skip or do out of order. Where a mistake would be expensive (stored records, money, health, security, anything hard to undo), ask what the application does with it: refuse, warn or accept. Recommend an answer. Cover values that contradict each other, not only missing ones.
+  specs:
+    - >-
+      Each wrong entry the user decided to refuse or warn about has its own scenario. Name the ones they decided to accept in design.md, or in proposal.md when the schema has no design, so that review does not raise them again.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.

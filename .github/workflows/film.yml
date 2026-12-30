@@ -1,0 +1,105 @@
+# Films the walkthroughs and publishes them where walkthroughs/publish.json says. Started at acceptance (ps-walkthrough),
+# which also writes the folder walkthroughs/ with the first scene:
+#   gh workflow run film.yml --ref <branch> -f change=<name> -f clips="<clip> <clip>"
+name: film
+
+on:
+  workflow_dispatch:
+    inputs:
+      change:
+        description: Name of the change. Its clips also get a playlist of their own
+        type: string
+      clips:
+        description: Only these clips, with spaces between them. Empty films all
+        type: string
+      remove:
+        description: Films nothing, but takes these clips out of the playlists on YouTube
+        type: string
+
+concurrency:
+  # Two runs would both replace the same videos.
+  group: film
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  WALKTHROUGH_CLIPS: ${{ inputs.clips }}
+
+jobs:
+  remove:
+    if: inputs.remove
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          YOUTUBE_CREDENTIALS: ${{ secrets.YOUTUBE_CREDENTIALS }}
+          CLIPS: ${{ inputs.remove }}
+        run: |
+          read -ra clips <<<"$CLIPS"
+          node .claude/skills/ps-walkthrough/youtube.mjs remove "${clips[@]}" --repo "$GITHUB_REPOSITORY"
+
+  voice:
+    if: ${{ !inputs.remove }}
+    # The voice is a part of Windows.
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: scripts/ci-local.sh walkthrough-voice
+        shell: bash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: voice
+          path: walkthroughs/target/voice
+          retention-days: 1
+
+  film:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version-file: .java-version
+          cache: maven
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: voice
+          path: walkthroughs/target/voice
+      - run: scripts/ci-local.sh walkthrough-film
+      # Kept for a look at them, and for a wiki or a release, which the agent fills.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: clips
+          path: walkthroughs/target/clips
+          retention-days: 7
+      - name: publish to YouTube
+        env:
+          YOUTUBE_CREDENTIALS: ${{ secrets.YOUTUBE_CREDENTIALS }}
+          CHANGE: ${{ inputs.change }}
+          VISIBILITY: ${{ github.event.repository.private && 'private' || 'unlisted' }}
+        # This shell also fails when the first command of a pipe does.
+        shell: bash
+        run: |
+          to=$(jq -r .to walkthroughs/publish.json)
+          if [ "$to" != youtube ]; then echo "The clips are in the artifact. They go to: $to" >>"$GITHUB_STEP_SUMMARY"; exit; fi
+          node .claude/skills/ps-walkthrough/youtube.mjs publish walkthroughs/target/clips --repo "$GITHUB_REPOSITORY" \
+            --app "$(jq -r '.app // ""' walkthroughs/publish.json)" --change "$CHANGE" --visibility "$VISIBILITY" \
+            --commit "${GITHUB_SHA::7}" | tee -a "$GITHUB_STEP_SUMMARY"

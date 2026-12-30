@@ -26,7 +26,7 @@ A Java, Maven and Spring Boot service.
    1.3 or newer (`winget install FiloSottile.age` or `brew install age`); keys are post-quantum.
 3. `bash bootstrap.sh`
 4. Commit, push, then `bash scripts/gh-repo-settings.sh` (squash merges titled by the PR, merge commits for stacked PRs, secret scanning with
-   push protection, branch protection on `main` requiring the CI jobs). Set the secrets it lists.
+   push protection, branch protection on `main` requiring the CI jobs, issue labels). Set the secrets it lists.
 
 The template repo itself skips the integration workflow (`is_template`); projects made from it run everything.
 <!-- /template-only -->
@@ -51,9 +51,11 @@ OpenSpec skills, the Hindsight plugin, code-review-graph and its graph of this r
 
 ## AI workflow
 
-1. **Issue.** Every piece of work starts as a GitHub issue (`docs/agents/issue-tracker.md`).
+1. **Issue.** Every piece of work starts as a GitHub issue; an idea in plain words is enough (`docs/agents/issue-tracker.md`).
 2. **Propose.** `/openspec-propose`: grilling (`grilling`, `grill-with-docs`), the glossary and ADRs (`domain-modeling`),
    a proposal with design, specs and tasks, then tickets as GitHub issues (`to-tickets`) once you say go.
+   A change that adds or moves screens gets a clickable prototype first (`prototype`), you pick a version, and every PR
+   that changes a screen shows it in screenshots.
 3. **Build.** `/ps-autoloop <change>`: one ticket at a time, test first through the `ps-solid-agent` subagent
    (`ps-solid`), one stacked PR per ticket.
 4. **Review.** Each PR passes `code-review` (standards and spec) and `/ps-anti-ai-slop-code-review`

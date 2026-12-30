@@ -48,6 +48,14 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "prototype": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "3401d13909707b567ebffae8759651699929ab1a4a771b71a2de9730712c6361",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/prototype/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "ps-anti-ai-slop-code-review": {
       "commit": "13f0767334b079062cd3fa70f7c92d0108fd56c3",
       "computedHash": "7f9d8ea394c1d4b044e70a010571f71019cce75985158bae56d8cb259e47386d",

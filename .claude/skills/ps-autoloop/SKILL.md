@@ -33,6 +33,7 @@ Leading words:
 - **Ticket branch**: `<type>/<NN>-<slug>`. Its base is its single blocker's branch, or the change branch for a ticket with no blockers. Each ticket PR targets its base, so the stack reviews one ticket at a time.
 - **Change PR** (only when the change branch is not the default branch): one PR from it to the default branch, opened as a draft with the first ticket PR. Its body lists `Closes #<n>` for every ticket whose acceptance criteria are all met; closing keywords act only on merges into the default branch, so this PR is the one that closes the tickets. With OpenSpec, archive runs on this branch before the squash-merge.
 - A ticket blocked by tickets on **different** branches waits until those merge into the change branch. Report it as waiting; never merge stacks together yourself.
+- **The user reviews and merges every PR**, fixes found late included. Merge one yourself only when the user named that PR or its ticket for merging; that does not cover a PR opened afterwards. Keep working meanwhile: stack the next PR on the unmerged one, and give the user the links in merge order at the end.
 - Frontier tickets may run in parallel (at most 3), each in its own `git worktree` on its own ticket branch. Never switch, stash or reset the user's working tree.
 - Once a branch is pushed, merge its base into it; do not rebase. When a parent is squash-merged, retarget the child PR to the parent's target.
 - When a gated branch gets a new commit (CI fix, review comment), merge it into every descendant branch, run each one's check command, and re-run the gate on any descendant whose diff against its base changed.
@@ -90,7 +91,7 @@ Stop the whole loop when: the check command is red on the change branch itself; 
 
 A red check after a fix is a failed round under the ticket's cap. An unclear ticket, or one that would need narrowing or deferring specified behaviour, stops only that ticket and its dependents.
 
-Before the report, do the "Whole change" run of `ps-break-it` on the last branch of each stack. A bug or gap it finds goes through the gate on the ticket branch it belongs to.
+Before the report, do the "Whole change" run of `ps-break-it` on the last branch of each stack. A bug or gap it finds goes through the gate on the ticket branch it belongs to, or, when that ticket is already merged, on a new branch with its own PR to the change branch, stacked when there are several.
 
 Final report in chat:
 

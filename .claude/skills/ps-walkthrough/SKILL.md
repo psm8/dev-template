@@ -35,7 +35,7 @@ A ticket that changes a story updates its scene in the same pull request.
 ## Acceptance
 
 1. **Match**: list every story the change adds or changes next to its scene or its named test. Done when no story is without one.
-2. **Check run** on the change branch, from a fresh package. Done when every scene passes.
+2. **Check run** on the change branch, or on the last fix branch stacked on it, from a fresh package. Done when every scene passes.
 3. **Red once** for each new or changed scene that has no recorded break yet.
 4. **Film run** for the new and changed scenes. A change with none needs no film.
 5. **Publish** the clips (below), and remove or replace clips that show a flow as it no longer is.
@@ -43,7 +43,7 @@ A ticket that changes a story updates its scene in the same pull request.
 
 The change is accepted only when all six are done. If the user overrides a stop, write their reason in the change PR.
 
-**A scene finds a bug**: when the application contradicts the spec, fix it in a pull request to the change branch, with a failing test first, and go back to step 2 after it is merged. When the spec itself looks wrong, or the fix needs a design decision, stop and report.
+**A scene finds a bug**: when the application contradicts the spec, fix it in a pull request to the change branch, with a failing test first. Leave the merge to the user, who reviews each fix, and keep going: return to step 2 on the fix branch, and stack the next fix as a pull request on the previous one. At the end, give the user the links in merge order. When their review changes a fix, repeat from step 2. When the spec itself looks wrong, or the fix needs a design decision, stop and report.
 
 ## Publish
 

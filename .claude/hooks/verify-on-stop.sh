@@ -56,7 +56,7 @@ args=(-q -o "${scope[@]}" "${ratchet[@]}" $VERIFY_CMD)
 
 [ -f .claude/hooks/java-home.sh ] && . .claude/hooks/java-home.sh
 cmd="$MVN ${args[*]}"
-started=$(date +%s%3N)
+started=$(date +%s%N); started=${started%??????}  # not %3N: see scripts/mvnq
 out=$(timeout "$VERIFY_TIMEOUT" "$MVN" "${args[@]}" 2>&1); rc=$?
 mkdir -p .logs
 node -e 'const fs = require("fs"), [started, rc, scope, head, ...args] = process.argv.slice(1);

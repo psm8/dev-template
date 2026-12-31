@@ -12,7 +12,7 @@ A Java, Maven and Spring Boot service.
 |---|---|
 | Build | Parent `pom.xml` (Spring Boot parent, Spotless ratchet from `origin/main`, enforcer, JaCoCo, surefire for unit tests, failsafe for `*IntegrationTest`), `mvnw`, `.java-version`, `.mvn/` (Central only, local build cache) |
 | Code | `devtemplate-app`: one hexagonal module (domain, use case, web adapter) with tests. `devtemplate-architecture-tests`: [ps-archunit](https://github.com/psm8/ps-archunit) tiers over every module |
-| CI | `.github/workflows/`: build, integration (Testcontainers), docs (actionlint, zizmor, shellcheck, lychee, OpenSpec), secrets (gitleaks), pr-title, renovate, film (started by hand: films the walkthroughs and puts them on YouTube). Actions pinned by SHA. Every workflow runs `scripts/ci-local.sh`, so a local run is the CI run |
+| CI | `.github/workflows/`: build, integration (Testcontainers), docs (actionlint, zizmor, shellcheck, lychee, OpenSpec), secrets (gitleaks), pr-title, renovate, film (started by hand: films the walkthroughs and puts them on YouTube), film-retry (goes on after the daily upload limit; off when nothing waits). Actions pinned by SHA. Every workflow runs `scripts/ci-local.sh`, so a local run is the CI run |
 | Git hooks | `.githooks/`: pre-commit (gitleaks, Spotless on staged Java, `~/.config/git/hooks/pre-commit` if present), commit-msg (Conventional Commits), pre-push (memory export reminder) |
 | Agents | `AGENTS.md`, `CODING_STANDARDS.md`, `GLOSSARY.md`, `docs/adr/`, `openspec/` (openspec-matt schema), skills pinned in `skills-lock.json`, `.claude/settings.json` (JDK env at session start, verify on stop) |
 | Setup | `scripts/init-template.mjs`, `bootstrap.sh`, `scripts/gh-repo-settings.sh`, `scripts/memory-export`, `scripts/memory-import` |

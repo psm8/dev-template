@@ -90,7 +90,27 @@ jobs:
           name: clips
           path: walkthroughs/target/clips
           retention-days: 7
+
+  publish:
+    needs: film
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write # switches film-retry.yml on
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: clips
+          path: walkthroughs/target/clips
       - name: publish to YouTube
+        id: youtube
         env:
           YOUTUBE_CREDENTIALS: ${{ secrets.YOUTUBE_CREDENTIALS }}
           CHANGE: ${{ inputs.change }}
@@ -102,4 +122,16 @@ jobs:
           if [ "$to" != youtube ]; then echo "The clips are in the artifact. They go to: $to" >>"$GITHUB_STEP_SUMMARY"; exit; fi
           node .claude/skills/ps-walkthrough/youtube.mjs publish walkthroughs/target/clips --repo "$GITHUB_REPOSITORY" \
             --app "$(jq -r '.app // ""' walkthroughs/publish.json)" --change "$CHANGE" --visibility "$VISIBILITY" \
-            --commit "${GITHUB_SHA::7}" | tee -a "$GITHUB_STEP_SUMMARY"
+            --commit "${GITHUB_SHA::7}" --run "$GITHUB_RUN_NUMBER" | tee -a "$GITHUB_STEP_SUMMARY" || {
+              code=$?
+              if [ "$code" = 75 ]; then echo "stopped=by-limit" >>"$GITHUB_OUTPUT"; fi
+              exit "$code"
+            }
+      # film-retry.mjs finds the run by the name of this step.
+      - name: try again tomorrow
+        if: failure() && steps.youtube.outputs.stopped == 'by-limit'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/film-retry.yml/enable"
+          echo "The upload limit of YouTube is reached. The rest follows by itself in 24 to 30 hours." >>"$GITHUB_STEP_SUMMARY"

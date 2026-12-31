@@ -11,13 +11,14 @@ MVN=${MVN:-./mvnw}  # one executable path (spaces allowed); Maven flags go in th
 git rev-parse -q --verify origin/main >/dev/null || set -- -Dspotless.ratchetFrom= "$@"
 mkdir -p .logs
 log=.logs/mvn-$(date +%Y%m%d-%H%M%S-%N).log
-start=$(date +%s%3N)
+# Milliseconds are cut from %N, because %3N of the date in Ubuntu 26.04 turns .003 s into 326.
+start=$(date +%s%N); start=${start%??????}
 touch .logs/.mvnq-start
 echo "mvnq: $MVN -B -ntp $* > $log"
 
 "$MVN" -B -ntp "$@" >"$log" 2>&1
 rc=$?
-end=$(date +%s%3N)
+end=$(date +%s%N); end=${end%??????}
 
 summary=$(
   if grep -q 'Reactor Summary' "$log"; then

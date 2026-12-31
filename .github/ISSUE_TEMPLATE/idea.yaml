@@ -1,0 +1,26 @@
+name: Idea
+description: Something that could be better. Rough is fine.
+labels: ["needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is annoying or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What could be better, in a sentence or two?
+  - type: textarea
+    id: not-decided
+    attributes:
+      label: Not decided
+      description: The open questions.
+  - type: input
+    id: next-step
+    attributes:
+      label: Next step
+      placeholder: For example a prototype

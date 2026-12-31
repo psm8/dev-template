@@ -1,0 +1,28 @@
+# Goes on with film runs that the daily upload limit of YouTube stopped. It switches itself off when none waits, and
+# film.yml switches it on again, so it costs nothing on other days. Rules: YOUTUBE.md of ps-walkthrough.
+name: film-retry
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+
+concurrency:
+  group: film-retry
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write # starts the stopped run again, and switches this workflow on and off
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node .claude/skills/ps-walkthrough/film-retry.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

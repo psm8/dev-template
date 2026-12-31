@@ -28,7 +28,7 @@ A ticket that changes a story updates its scene in the same pull request.
 - A page is filmed as it is. For a service, show the live output in a terminal-style page and film that: the command, the expected and the actual result, and the input when it is a picture. Print only what the application returned.
 - An Android app is driven and filmed on an emulator: read [`ANDROID.md`](ANDROID.md) before writing or running its scenes.
 - Voice and language are the application's own setting; the default is English, Microsoft Zira. Speak all scenes first, then hold each scene at least as long as its speech.
-- Aim for under a minute per clip.
+- One clip per topic, made of the scenes a user would look for together, usually 30 to 90 seconds. A changed story then only needs its own clip again.
 - A failed scene ends the run with an error and leaves no video.
 - Look at a frame of every scene: text readable, nothing cut off, no secret on screen.
 
@@ -47,7 +47,10 @@ The change is accepted only when all six are done. If the user overrides a stop,
 
 ## Publish
 
-- **Wiki**, when the repo has one that is set up: `<repo>.wiki.git` can be cloned. One page per application: a title and a line or two per task, with its clip.
-- **GitHub release** otherwise, with the same text as its description.
+`to` in `walkthroughs/publish.json` names the place. When it is missing, ask the user once and save the answer. When publishing there fails, stop and report; use no other place instead.
+
+- `youtube`: for watching on a TV, with playlists. Read [`YOUTUBE.md`](YOUTUBE.md) before the first upload or the setup.
+- `wiki`: `<repo>.wiki.git`. One page per application: a title and a line or two per task, with its clip.
+- `release`: a GitHub release, with the same text as its description.
 
 Videos stay out of the application's git history.

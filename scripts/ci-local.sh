@@ -2,6 +2,7 @@
 # The checks CI runs. Workflows may only call this script (scripts/check-workflows-call-ci-local.mjs
 # enforces it), so local runs and CI cannot drift apart.
 # Usage: scripts/ci-local.sh [build] [integration] [docs] [secrets] [workflows] [shell] [links] [audit]
+#   [walkthrough-voice] [walkthrough-film]
 #   (no args: build integration docs secrets; docs = workflows shell links audit actionlint, hook tests, OpenSpec)
 # Tools run at the pinned version: a matching local binary, else the pinned docker image (always the image in CI).
 # A tool with neither fails with an install hint; nothing is skipped.
@@ -99,6 +100,26 @@ integration() {
   fi
 }
 
+# The voice needs Windows, containers need Linux in CI, so .github/workflows/film.yml films in two parts.
+# WALKTHROUGH_CLIPS: only these clips.
+walkthrough-voice() {
+  local clips; read -ra clips <<<"${WALKTHROUGH_CLIPS:-}"
+  step "walkthrough-voice: speak the texts into walkthroughs/target/voice (Windows)"
+  node walkthroughs/run.mjs --voice walkthroughs/target/voice "${clips[@]}"
+}
+
+walkthrough-film() {
+  local clips; read -ra clips <<<"${WALKTHROUGH_CLIPS:-}"
+  step "walkthrough-film: package the application"
+  "$MVN" -B "${ratchet[@]}" package -DskipUTs=true
+  step "walkthrough-film: browser and ffmpeg"
+  npm ci --prefix walkthroughs
+  npm exec --prefix walkthroughs -- playwright install --with-deps chromium
+  command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
+  step "walkthrough-film: film into walkthroughs/target/clips"
+  node walkthroughs/run.mjs --film walkthroughs/target/clips --voice walkthroughs/target/voice "${clips[@]}"
+}
+
 workflows() {
   step "workflows: run: blocks call scripts/ci-local.sh, not the tools directly"
   node scripts/check-workflows-call-ci-local.mjs
@@ -167,8 +188,8 @@ secrets() {
 [ $# -gt 0 ] || set -- build integration docs secrets
 for job in "$@"; do
   case "$job" in
-    build | integration | docs | secrets | workflows | shell | links | audit) "$job" ;;
-    *) echo "usage: $0 [build] [integration] [docs] [secrets] [workflows] [shell] [links] [audit]" >&2; exit 2 ;;
+    build | integration | docs | secrets | workflows | shell | links | audit | walkthrough-voice | walkthrough-film) "$job" ;;
+    *) echo "usage: $0 [build] [integration] [docs] [secrets] [workflows] [shell] [links] [audit] [walkthrough-voice] [walkthrough-film]" >&2; exit 2 ;;
   esac
 done
 step "ci-local: green ($*)"

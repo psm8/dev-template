@@ -81,8 +81,8 @@
       "sourceType": "github"
     },
     "ps-walkthrough": {
-      "commit": "7962b5fa7a32df228f12240e332b9649bb0ceeda",
-      "computedHash": "884a8401a2033b36d18833c84bcdf149eff1aba87e43a3e58f9bdce2da5f01b7",
+      "commit": "d1d6a62957e574a4180491b49903572996c54cb7",
+      "computedHash": "2becd2f98241939fba9dde33af6c98646ecf6ee9123951233b5986c7a4445eca",
       "installMode": "copy",
       "skillPath": "skills/coding/ps-walkthrough/SKILL.md",
       "source": "psm8/ai",

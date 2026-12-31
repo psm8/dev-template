@@ -57,10 +57,18 @@
       "sourceType": "github"
     },
     "ps-autoloop": {
-      "commit": "13f0767334b079062cd3fa70f7c92d0108fd56c3",
-      "computedHash": "93e925e7f0de6130cf97f715f20dafaecc7295128200a52d546ea261b894df75",
+      "commit": "5b806f74fc5bb4e416ee91954710be590e36c1d0",
+      "computedHash": "5a99c77d01ad434a31eb5169b41d2f666f508b6c521104075a4e8fac9733fe05",
       "installMode": "copy",
-      "skillPath": "skills/ps-autoloop/SKILL.md",
+      "skillPath": "skills/coding/ps-autoloop/SKILL.md",
+      "source": "psm8/ai",
+      "sourceType": "github"
+    },
+    "ps-break-it": {
+      "commit": "5b806f74fc5bb4e416ee91954710be590e36c1d0",
+      "computedHash": "ea08b4951de775d5c225772a2ef7cbcb86daef84ccd3e0b3c59ce3d2db858cc6",
+      "installMode": "copy",
+      "skillPath": "skills/coding/ps-break-it/SKILL.md",
       "source": "psm8/ai",
       "sourceType": "github"
     },

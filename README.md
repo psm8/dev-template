@@ -57,7 +57,9 @@ OpenSpec skills, the Hindsight plugin, code-review-graph and its graph of this r
 3. **Build.** `/ps-autoloop <change>`: one ticket at a time, test first through the `ps-solid-agent` subagent
    (`ps-solid`), one stacked PR per ticket.
 4. **Review.** Each PR passes `code-review` (standards and spec) and `/ps-anti-ai-slop-code-review`
-   (`ps-contribution-critique`, `ps-solid`, `anti-slop`) until a round finds nothing; `wait-what` when a review or plan is unclear.
+   (`ps-contribution-critique`, `ps-solid`, `anti-slop`) until a round finds nothing. Then `ps-break-it` breaks the
+   code, tries wrong entries and starts the PR description with what the owner has to decide and read. `wait-what` when a
+   review or plan is unclear.
 5. **PR.** Stacked PRs merge into the feature branch with a merge commit, bottom one first: a squash replaces commits the
    next PR still contains and makes it conflict. Everything merges into `main` by squash, with the PR title as the commit
    subject. When every ticket is merged, `/openspec-archive-change`

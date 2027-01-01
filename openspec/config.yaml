@@ -5,8 +5,11 @@ context: |
   - docs/specs/<capability>.md: living specs, one per capability. openspec/specs/ stays empty.
   - GLOSSARY.md: the domain language. Use its terms; avoid the words on its _Avoid_ lines.
   - docs/adr/: architecture decisions.
+  - docs/system.md, if present: the whole system on one page, with its promises and the decisions behind each part.
   - The issue tracker in docs/agents/issue-tracker.md: tickets and their history.
   Everything in openspec/changes/ is disposable; archive turns it into golden files.
+
+  If the system has a page (docs/system.md, or the one AGENTS.md names in another repository), first decide whether this change adds, removes or moves a part or a connection on its map, or changes something it promises. If not, do not mention the map. If so, settle that with the user before anything smaller. Treat what its "Next shape" section and the ADRs there already settle as decided.
 
   - Tickets are test-first; done means a green scripts/ci-local.sh build.
 operations:
@@ -21,7 +24,9 @@ operations:
       - >-
         Re-check every ADR this branch added or changed: keep it only if it is hard to reverse, surprising without context, and a real trade-off; otherwise fold it into the spec's Implementation Decisions and delete it.
       - >-
-        Run `npx openspec-matt lint`, show the user `git diff` of docs/specs, GLOSSARY.md and docs/adr, and wait for approval.
+        If docs/system.md exists, link the specs this change created: under "What it does", and under the part whose decisions they hold. Remove links to ADRs you deleted.
+      - >-
+        Run `npx openspec-matt lint`, show the user `git diff` of docs/specs, GLOSSARY.md, docs/adr and docs/system.md, and wait for approval.
       - >-
         Run `npx openspec-matt archive <change-name> --commit`. It commits the archived change with the golden files, then deletes it (and anything under openspec/specs/) in a second commit. CI lint fails while an archived change is left unconverted. Tell the user to use proposal.md's Why as the squash commit message body, plus any No-Grill trailer printed.
 
@@ -43,6 +48,9 @@ rules:
   specs:
     - >-
       Each wrong entry the user decided to refuse or warn about has its own scenario. Name the ones they decided to accept in design.md, or in proposal.md when the schema has no design, so that review does not raise them again.
+  tasks:
+    - >-
+      If the system has a page, the ticket that builds, changes or removes a part or a connection of its map also updates the map, links the ADRs and specs that already exist, and removes the part from "Not built yet" and "Next shape"; make that an acceptance criterion of that ticket. Never draw a part that is not built. A page in another repository gets its own pull request there. A new ADR is linked under its part in the pull request that adds it. Other tickets do not mention the map.
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.

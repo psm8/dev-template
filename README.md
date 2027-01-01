@@ -52,6 +52,7 @@ OpenSpec skills, the Hindsight plugin, code-review-graph and its graph of this r
 ## AI workflow
 
 1. **Issue.** Every piece of work starts as a GitHub issue; an idea in plain words is enough (`docs/agents/issue-tracker.md`).
+   Before work that reshapes the whole system, `/system-design` makes or updates its one-page map, `docs/system.md`.
 2. **Propose.** `/openspec-propose`: grilling (`grilling`, `grill-with-docs`), the glossary and ADRs (`domain-modeling`),
    a proposal with design, specs and tasks, then tickets as GitHub issues (`to-tickets`) once you say go.
    A change that adds or moves screens gets a clickable prototype first (`prototype`), you pick a version, and every PR
